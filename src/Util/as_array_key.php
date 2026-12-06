@@ -4,13 +4,13 @@ declare(strict_types=1);
 
 namespace ImpartialPipes;
 
-use Ds\Hashable;
+use Ds\Key;
 use InvalidArgumentException;
 
 function as_array_key(mixed $input): int|string
 {
     $hash = is_object($input)
-        ? ($input instanceof Hashable ? $input->hash() : spl_object_hash($input))
+        ? ($input instanceof Key ? $input->hash() : spl_object_hash($input))
         : $input;
 
     return match(true) {

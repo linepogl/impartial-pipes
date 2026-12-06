@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 namespace ImpartialPipes\Tests\Util;
 
-use Ds\Hashable;
+use Ds\Key;
 use InvalidArgumentException;
 use LogicException;
 use Override;
@@ -31,7 +31,7 @@ final class as_array_key_Test extends TestCase
         as_array_key(1.000) |> self::is('1');
         as_array_key(true) |> self::is(1);
         as_array_key(false) |> self::is(0);
-        as_array_key(new AsArrayKeyHashable()) |> self::is('hash');
+        as_array_key(new AsArrayKeyKey()) |> self::is('hash');
 
         $obj = new stdClass();
         as_array_key($obj) |> self::is(spl_object_hash($obj));
@@ -41,7 +41,7 @@ final class as_array_key_Test extends TestCase
     }
 }
 
-class AsArrayKeyHashable implements Hashable
+class AsArrayKeyKey implements Key
 {
     #[Override]
     public function hash(): string

@@ -8,7 +8,7 @@ If no hashing projection is provided, an identity projection is used. In that ca
 ### Syntax
 ```php
 p_unique_preserving_keys(
-  [callable(TValue $value[, TKey $key]): Hashable|array-key,]
+  [callable(TValue $value[, TKey $key]): Key|array-key,]
 )
 ```
 

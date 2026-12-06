@@ -11,7 +11,7 @@ namespace ImpartialPipes;
  * ### Syntax
  * ```
  * p_unique(
- *   [callable(TValue $value[, TKey $key]): Hashable|array-key,]
+ *   [callable(TValue $value[, TKey $key]): Key|array-key,]
  * )
  * ```
  *
@@ -62,7 +62,7 @@ function p_unique(?callable $hasher = null): callable
  * ### Syntax
  * ```
  * p_unique_preserving_keys(
- *   [callable(TValue $value[, TKey $key]): Hashable|array-key,]
+ *   [callable(TValue $value[, TKey $key]): Key|array-key,]
  * )
  * ```
  *

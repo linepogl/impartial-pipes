@@ -34,8 +34,10 @@ namespace ImpartialPipes;
  * // c: 3
  * ```
  *
- * @param callable<V,K>(V, K):mixed $callable
- * @return callable<V,K>(iterable<K,V>):iterable<K,V>
+ * @template K
+ * @template V
+ * @param callable(V,K):mixed $callable
+ * @return callable(iterable<K,V>):iterable<K,V>
  */
 function p_foreach(callable $callable): callable
 {

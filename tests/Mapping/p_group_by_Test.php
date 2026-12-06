@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 namespace ImpartialPipes\Tests\Mapping;
 
-use Ds\Hashable;
+use Ds\Key;
 use ImpartialPipes\LazyRewindableIterator;
 use LogicException;
 use Override;
@@ -53,28 +53,28 @@ final class p_group_by_Test extends TestCase
         |> self::iteratesLike(['a' => ['a' => 1, 'aa' => 2], 'b' => ['b' => 3, 'bb' => 4]], rewind: true);
 
         ['a' => 1, 'aa' => 2, 'b' => 3, 'bb' => 4]
-        |> p_group_by(fn (int $x, string $k) => new TestHashableString(substr($k, 0, 1)))
+        |> p_group_by(fn (int $x, string $k) => new TestKeyString(substr($k, 0, 1)))
         |> self::iteratesLike(new LazyRewindableIterator(function () {
-            yield new TestHashableString('a') => [1, 2];
-            yield new TestHashableString('b') => [3, 4];
+            yield new TestKeyString('a') => [1, 2];
+            yield new TestKeyString('b') => [3, 4];
         }), rewind: true);
 
         $x = new LazyRewindableIterator(function () {
-            yield new TestHashableString('a') => 1;
-            yield new TestHashableString('b') => 2;
-            yield new TestHashableString('c') => 3;
-            yield new TestHashableString('d') => 4;
+            yield new TestKeyString('a') => 1;
+            yield new TestKeyString('b') => 2;
+            yield new TestKeyString('c') => 3;
+            yield new TestKeyString('d') => 4;
         })
         |> p_group_by_preserving_keys(fn (int $x) => $x % 2)
         |> p_to_array();
 
         $x[0] |> self::iteratesLike(new LazyRewindableIterator(function () {
-            yield new TestHashableString('b') => 2;
-            yield new TestHashableString('d') => 4;
+            yield new TestKeyString('b') => 2;
+            yield new TestKeyString('d') => 4;
         }), rewind: true);
         $x[1] |> self::iteratesLike(new LazyRewindableIterator(function () {
-            yield new TestHashableString('a') => 1;
-            yield new TestHashableString('c') => 3;
+            yield new TestKeyString('a') => 1;
+            yield new TestKeyString('c') => 3;
         }), rewind: true);
     }
 
@@ -92,7 +92,7 @@ final class p_group_by_Test extends TestCase
     }
 }
 
-class TestHashableString implements Hashable
+class TestKeyString implements Key
 {
     public function __construct(public readonly string $value)
     {
@@ -105,7 +105,7 @@ class TestHashableString implements Hashable
     }
 
     #[Override]
-    public function equals($obj): bool
+    public function equals(mixed $obj): bool
     {
         throw new LogicException('not implemented');
     }

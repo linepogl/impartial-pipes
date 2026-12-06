@@ -11,7 +11,7 @@ namespace ImpartialPipes;
  *
  * ```
  * p_group_by(
- *   callable(TValue[, TKey]): TNewKey of Hashable|array-key,
+ *   callable(TValue[, TKey]): TNewKey of Key|array-key,
  * )
  * ```
  *
@@ -66,7 +66,7 @@ function p_group_by(callable $hasher): callable
  *
  * ```
  * p_group_by_preserving_keys(
- *   callable(TValue[, TKey]): TNewKey of Hashable|array-key,
+ *   callable(TValue[, TKey]): TNewKey of Key|array-key,
  * )
  * ```
  *

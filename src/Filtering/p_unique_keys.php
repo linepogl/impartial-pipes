@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 namespace ImpartialPipes;
 
-use Ds\Hashable;
+use Ds\Key;
 
 /**
  * Returns a partial function that skips elements with repeated keys of an iterable, based on an optional hashing projection, preserving the keys.

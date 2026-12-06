@@ -8,7 +8,7 @@ Returns a partial function that maps an iterable into groups of iterables, using
 
 ```php
 p_group_by(
-  callable(TValue[, TKey]): TNewKey of Hashable|array-key,
+  callable(TValue[, TKey]): TNewKey of Key|array-key,
 )
 ```
 
